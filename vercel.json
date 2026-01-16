@@ -1,0 +1,123 @@
+{
+  "version": 2,
+  "name": "heparth",
+  "public": true,
+  "regions": ["bom1"],
+  "builds": [
+    {
+      "src": "*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/index",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/home",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.(css|js))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/analytics",
+      "destination": "https://api.simpleanalytics.com/events"
+    },
+    {
+      "source": "/api/contact",
+      "destination": "https://api.formspree.io/f/your-form-id"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/streamingbazaar",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/old",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  },
+  "github": {
+    "silent": true,
+    "autoAlias": true
+  },
+  "alias": ["heparth.co.in", "www.heparth.co.in"],
+  "build": {
+    "env": {
+      "NEXT_PUBLIC_ANALYTICS_ID": "@heparth_analytics_id",
+      "NEXT_PUBLIC_ADSENSE_ID": "@heparth_adsense_id",
+      "NEXT_PUBLIC_AFFILIATE_TOKEN": "@heparth_affiliate_token"
+    }
+  },
+  "functions": {
+    "api/contact.js": {
+      "maxDuration": 10
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/update-movies",
+      "schedule": "0 6 * * *"
+    }
+  ]
+}
